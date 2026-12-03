@@ -39,7 +39,7 @@ PluginConfiguration ADDPR(config) {
     bootargBeta,
     arrsize(bootargBeta),
     KernelVersion::MountainLion,
-    KernelVersion::Tahoe,
+    static_cast<KernelVersion>(27),
     []() {
         ibtPatcher.init();
     }

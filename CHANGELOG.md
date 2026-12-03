@@ -4,6 +4,12 @@ All notable changes to the IntelBT kexts (IntelBTPatcher, IntelBluetoothFirmware
 IntelBluetoothInjector). They share one version (`MODULE_VERSION`). Format follows
 Keep a Changelog.
 
+## [2.6.2] — 2026-12-03
+
+### Changed
+
+- IntelBTPatcher: bumped `maxKernel` from `KernelVersion::Tahoe` (Darwin 25) to Darwin 27 (macOS 27).
+
 ## [2.6.1] — 2026-11-16
 
 ### Fixed
