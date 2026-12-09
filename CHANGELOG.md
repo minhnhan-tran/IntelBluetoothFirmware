@@ -4,6 +4,14 @@ All notable changes to the IntelBT kexts (IntelBTPatcher, IntelBluetoothFirmware
 IntelBluetoothInjector). They share one version (`MODULE_VERSION`). Format follows
 Keep a Changelog.
 
+## [2.6.4] — 2026-12-09
+
+### Fixed
+
+- IntelBTPatcher: clear `BinaryModPatchFlags::LocalOnly` (`flags = 0`, `SectionDisabled`) on
+  the `bluetoothd`/`nearbyd` `UserPatcher` patches so Lilu's `cs_validate_range` page hook
+  applies them to standalone binaries instead of skipping them.
+
 ## [2.6.3] — 2026-12-09
 
 ### Fixed

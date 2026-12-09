@@ -96,36 +96,31 @@ static const uint8_t kNearbydChanReplace[] = {
     0x45, 0x8d, 0x75, 0x25, 0x45, 0x39, 0x77, 0x10, 0x74, 0x07, 0x41, 0x83, 0x7f, 0x10, 0x28, 0x75, 0x21, 0x48, 0x8b, 0x45, 0xc0, 0x49, 0x39, 0xc4, 0x73, 0x26, 0xf2, 0x41, 0x0f, 0x10, 0x4f, 0x08, 0xf2, 0x41, 0x0f, 0x11, 0x0c, 0x24, 0x49, 0x83, 0xc4, 0x08, 0x4c, 0x89, 0x65, 0xb8, 0x48, 0x8b, 0x43, 0x08, 0x49, 0x83, 0xc7, 0x18, 0x49, 0x39, 0xc7, 0x75, 0xc9
 };
 
-static UserPatcher::ProcInfo gChanProcInfos[] {
-    { kProcBluetoothd, static_cast<uint32_t>(sizeof("/usr/sbin/bluetoothd") - 1), 1 },
-    { kProcNearbyd,    static_cast<uint32_t>(sizeof("/usr/libexec/nearbyd") - 1), 2 }
-};
-
 static UserPatcher::BinaryModPatch gBluetoothdChanPatches[] {
     {
         CPU_TYPE_X86_64,
-        UserPatcher::BinaryModPatchFlags::LocalOnly,
+        0,
         kBluetoothdChanFind,
         kBluetoothdChanReplace,
         sizeof(kBluetoothdChanFind),
         0,
         1,
         UserPatcher::FileSegment::SegmentTextText,
-        1
+        UserPatcher::ProcInfo::SectionDisabled
     }
 };
 
 static UserPatcher::BinaryModPatch gNearbydChanPatches[] {
     {
         CPU_TYPE_X86_64,
-        UserPatcher::BinaryModPatchFlags::LocalOnly,
+        0,
         kNearbydChanFind,
         kNearbydChanReplace,
         sizeof(kNearbydChanFind),
         0,
         1,
         UserPatcher::FileSegment::SegmentTextText,
-        2
+        UserPatcher::ProcInfo::SectionDisabled
     }
 };
 
@@ -161,7 +156,7 @@ bool CIntelBTPatcher::init()
         }, this);
     }
     if (!checkKernelArgument("-ibtnochanfix")) {
-        auto err = lilu.onProcLoad(gChanProcInfos, arrsize(gChanProcInfos), nullptr, this, gChanBinaryMods, arrsize(gChanBinaryMods));
+        auto err = lilu.onProcLoad(nullptr, 0, nullptr, nullptr, gChanBinaryMods, arrsize(gChanBinaryMods));
         if (err != LiluAPI::Error::NoError) {
             SYSLOG(DRV_NAME, "failed to register bluetoothd/nearbyd channel user patches (%d)", err);
         }
