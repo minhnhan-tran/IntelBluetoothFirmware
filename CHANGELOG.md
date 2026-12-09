@@ -4,6 +4,17 @@ All notable changes to the IntelBT kexts (IntelBTPatcher, IntelBluetoothFirmware
 IntelBluetoothInjector). They share one version (`MODULE_VERSION`). Format follows
 Keep a Changelog.
 
+## [2.6.3] — 2026-12-09
+
+### Fixed
+
+- IntelBTPatcher: remap unknown LE advertising channel 40 (0x28) to channel 37 (0x25) in
+  `/usr/sbin/bluetoothd` and accept channel 40 alongside `{37, 38, 39}` in
+  `/usr/libexec/nearbyd` (`MAX_OF_MEAN_CHAN_FILTER::filter`) via Lilu `UserPatcher` (opt-out
+  with `-ibtnochanfix`). USB Intel BT controllers lack Broadcom's vendor channel field and tag
+  all advertisements as Ch 40, which previously kept `nearbyd`'s `#threshold-detector` at
+  `-200 dBm` and blocked Continuity Camera `Near` detection.
+
 ## [2.6.2] — 2026-12-03
 
 ### Changed
